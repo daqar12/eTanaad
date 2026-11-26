@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --et-surface: #F8FAFC;
+  --et-card: #FFFFFF;
+  --et-navy: #0F172A;
+  --et-text-main: #1E293B;
+  --et-text-secondary: #64748B;
+  --et-border: #E2E8F0;
+}
+
+html.dark {
+  --et-surface: #0B1120;
+  --et-card: #111827;
+  --et-navy: #F8FAFC;
+  --et-text-main: #E2E8F0;
+  --et-text-secondary: #94A3B8;
+  --et-border: #1E293B;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-primary: #10B981;
+  --color-primary-hover: #059669;
+  --color-primary-dark: #047857;
+  --color-navy: var(--et-navy);
+  --color-text-main: var(--et-text-main);
+  --color-text-secondary: var(--et-text-secondary);
+  --color-surface: var(--et-surface);
+  --color-border-subtle: var(--et-border);
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--et-surface);
+  color: var(--et-text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--et-navy);
+}
+
+/* Dark-mode surface & badge adaptations for standard utility classes */
+html.dark .bg-white {
+  background-color: #111827;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(17, 24, 39, 0.92);
+}
+
+html.dark .bg-slate-50 {
+  background-color: #0F172A;
+}
+
+html.dark .bg-slate-100,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #1E293B;
+}
+
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #1E293B;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/30 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+html.dark .text-primary-dark {
+  color: #34D399;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-50\/70 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html.dark .text-amber-800,
+html.dark .text-amber-700,
+html.dark .text-amber-900 {
+  color: #FBBF24;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+html.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+html.dark .text-red-700 {
+  color: #F87171;
+}
+
+/* Keep Footer & Final CTA dark navy in both modes */
+html.dark footer.bg-navy,
+html.dark section.bg-navy {
+  background-color: #070B14;
+}
+
+/* Keep Navbar Get Started CTA crisp in dark mode */
+html.dark header .bg-navy {
+  background-color: #10B981;
+  color: #06281E;
+}
+
+html.dark header .bg-navy:hover {
+  background-color: #34D399;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s ease-out both;
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 4.5s ease-in-out infinite;
+}
